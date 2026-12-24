@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kauan Leardini Garcia · Desenvolvedor C# .NET</title>
+  <meta name="description" content="Portfólio de Kauan Leardini Garcia, desenvolvedor C#, .NET e SQL Server." />
+  <meta property="og:title" content="Kauan Leardini Garcia · Desenvolvedor C# .NET" />
+  <meta property="og:description" content="Projetos, tecnologias e contato." />
+  <meta property="og:url" content="https://kauanleardinigarcia.com.br" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2306b6d4'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='monospace' fill='white'>K</text></svg>" />
+
+  <!-- Aplica o tema antes de renderizar para evitar "piscar" -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Cinzel:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a href="#inicio" class="logo">kauan<span>.dev</span></a>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#stack">Stack</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <p class="eyebrow mono">Olá, eu sou</p>
+      <h1 class="typewriter" aria-label="Kauan Leardini Garcia">
+        <span class="tw-line" data-text="Kauan Leardini" aria-hidden="true">Kauan Leardini</span><br />
+        <span class="tw-line accent" data-text="Garcia" aria-hidden="true">Garcia</span>
+      </h1>
+      <p class="lead">Desenvolvedor <strong>C# .NET</strong> e <strong>SQL Server</strong>. Construo APIs e sistemas back-end robustos, do modelo de dados à entrega.</p>
+      <ul class="hero-tags mono" aria-label="Principais tecnologias">
+        <li>C#</li><li>ASP.NET Core</li><li>SQL Server</li><li>Entity Framework</li>
+      </ul>
+      <div class="cta">
+        <a href="#projetos" class="btn primary">Ver projetos</a>
+        <a href="#contato" class="btn ghost">Fale comigo</a>
+      </div>
+      <a href="#sobre" class="scroll-hint mono" aria-label="Rolar para baixo">scroll ↓</a>
+    </section>
+
+    <section id="sobre" class="section reveal">
+      <h2><span class="mono num">01.</span> Sobre mim</h2>
+      <div class="about">
+        <div class="about-text">
+          <!-- EDITE: ajuste sua apresentação -->
+          <p>Sou desenvolvedor back-end e trabalho no dia a dia com <strong>C#</strong>, <strong>.NET</strong> e <strong>SQL Server</strong>. Gosto de transformar regras de negócio em sistemas bem estruturados: APIs REST, bancos de dados bem modelados e código fácil de manter.</p>
+          <p>Desenvolvo com ASP.NET Core Web API e Entity Framework Core, escrevo consultas e procedures em T-SQL e me preocupo com arquitetura, desempenho e boas práticas. Estou sempre estudando para evoluir a cada projeto.</p>
+        </div>
+        <div class="code-window" role="region" aria-label="Exemplo de código">
+          <div class="code-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <div class="code-tabs" role="tablist">
+              <button role="tab" class="active" aria-selected="true" data-tab="cs">Desenvolvedor.cs</button>
+              <button role="tab" aria-selected="false" data-tab="sql">Projetos.sql</button>
+            </div>
+          </div>
+<pre class="code mono" data-panel="cs"><code><span class="k">public class</span> <span class="t">Desenvolvedor</span>
+{
+    <span class="k">public string</span> Nome =&gt; <span class="s">"Kauan Garcia"</span>;
+    <span class="k">public string</span> Cargo =&gt; <span class="s">"Dev .NET"</span>;
+
+    <span class="k">public</span> <span class="t">string</span>[] Stack =&gt;
+    [
+        <span class="s">"C#"</span>, <span class="s">"ASP.NET Core"</span>, <span class="s">"EF Core"</span>,
+        <span class="s">"SQL Server"</span>, <span class="s">"T-SQL"</span>, <span class="s">"Git"</span>
+    ];
+
+    <span class="k">public bool</span> Disponivel =&gt; <span class="k">true</span>;
+}</code></pre>
+<pre class="code mono" data-panel="sql" hidden><code><span class="k">SELECT TOP</span> (<span class="n">5</span>)
+    p.Nome,
+    p.Tecnologia,
+    p.AtualizadoEm
+<span class="k">FROM</span> dbo.Projetos <span class="k">AS</span> p
+<span class="k">WHERE</span> p.Autor = <span class="s">N'Kauan'</span>
+  <span class="k">AND</span> p.Tecnologia <span class="k">IN</span> (<span class="s">N'C#'</span>, <span class="s">N'SQL Server'</span>)
+<span class="k">ORDER BY</span> p.AtualizadoEm <span class="k">DESC</span>;
+
+<span class="c">-- (5 rows affected) ✓</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="section reveal">
+      <h2><span class="mono num">02.</span> Stack</h2>
+      <!-- EDITE: ajuste suas tecnologias -->
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h3><span class="ico mono">{ }</span> Back-end</h3>
+          <ul class="chips">
+            <li>C#</li><li>.NET</li><li>ASP.NET Core Web API</li><li>Entity Framework Core</li><li>LINQ</li><li>APIs REST</li>
+          </ul>
+        </div>
+        <div class="stack-card">
+          <h3><span class="ico mono">DB</span> Banco de dados</h3>
+          <ul class="chips">
+            <li>SQL Server</li><li>T-SQL</li><li>Stored Procedures</li><li>Views &amp; Triggers</li><li>Modelagem relacional</li><li>Otimização de consultas</li>
+          </ul>
+        </div>
+        <div class="stack-card">
+          <h3><span class="ico mono">&gt;_</span> Ferramentas</h3>
+          <ul class="chips">
+            <li>Visual Studio</li><li>SSMS</li><li>Git &amp; GitHub</li><li>Swagger</li><li>Postman</li>
+          </ul>
+        </div>
+        <div class="stack-card">
+          <h3><span class="ico mono">&lt;/&gt;</span> Front-end</h3>
+          <ul class="chips">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos" class="section reveal">
+      <h2><span class="mono num">03.</span> Projetos</h2>
+      <p class="section-sub">Carregados direto do meu <a href="https://github.com/Kauanlear12" target="_blank" rel="noopener">GitHub</a>: todo projeto público novo aparece aqui automaticamente.</p>
+      <div class="projects" id="projects-grid" aria-live="polite">
+        <div class="card skeleton"></div><div class="card skeleton"></div><div class="card skeleton"></div>
+      </div>
+      <div class="projects-more">
+        <a class="btn ghost" href="https://github.com/Kauanlear12?tab=repositories" target="_blank" rel="noopener">Ver todos no GitHub ↗</a>
+      </div>
+    </section>
+
+    <section id="contato" class="section reveal contact">
+      <h2><span class="mono num">04.</span> Contato</h2>
+      <p class="lead">Tem um projeto, uma vaga ou só quer trocar uma ideia? Minha caixa de entrada está aberta.</p>
+      <a class="btn primary big" href="mailto:kauanlear12.garcia@gmail.com">kauanlear12.garcia@gmail.com</a>
+      <div class="socials">
+        <a href="https://github.com/Kauanlear12" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/kauanleardinigarcia/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/kauan_leardinig/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    © <span id="year"></span> Kauan Leardini Garcia · feito com three.js
+  </footer>
+
+  <script type="module" src="main.js"></script>
+  <script type="module" src="projects.js"></script>
+  <script type="module" src="buddy.js"></script>
+  <script type="module" src="doom.js"></script>
+</body>
+</html>
