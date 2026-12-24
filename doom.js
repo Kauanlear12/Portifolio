@@ -5,6 +5,8 @@
  * de tema, voltam ao normal.
  */
 
+import { lang } from './i18n.js';
+
 const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -12,8 +14,7 @@ const CLICKS_NEEDED = 7;
 const CLICK_GAP_MS = 1500; // tempo máximo entre um clique e outro
 
 /* ---------------- Textos do modo Destino ---------------- */
-const year = new Date().getFullYear();
-const DOOM_TEXT = [
+const DOOM_TEXT_PT = [
   ['.nav .logo', 'dr.<span>kauan</span>'],
   ['.nav nav a[href="#sobre"]', 'Soberano'],
   ['.nav nav a[href="#stack"]', 'Arsenal'],
@@ -28,13 +29,44 @@ const DOOM_TEXT = [
   ['#projetos h2', '<span class="mono num">03.</span> Conquistas'],
   ['#contato h2', '<span class="mono num">04.</span> Envie sua súplica'],
   ['.contact .lead', 'Deseja uma audiência com o soberano? Sua mensagem será analisada… com benevolência.'],
-  ['.footer', `© ${year} Kauan Leardini Garcia · reinando com three.js`],
+  ['.footer [data-i18n="footer.made"]', 'reinando com three.js'],
 ];
+const DOOM_TEXT_EN = [
+  ['.nav .logo', 'dr.<span>kauan</span>'],
+  ['.nav nav a[href="#sobre"]', 'Sovereign'],
+  ['.nav nav a[href="#stack"]', 'Arsenal'],
+  ['.nav nav a[href="#projetos"]', 'Conquests'],
+  ['.nav nav a[href="#contato"]', 'Plea'],
+  ['.hero .eyebrow', 'Kneel before'],
+  ['.hero .lead', 'Sovereign of <strong>C# .NET</strong> and <strong>SQL Server</strong>. No bug escapes my domain, and no query dares to be slow.'],
+  ['.cta .btn.primary', 'View conquests'],
+  ['.cta .btn.ghost', 'Send a plea'],
+  ['#sobre h2', '<span class="mono num">01.</span> The Sovereign'],
+  ['#stack h2', '<span class="mono num">02.</span> Arsenal'],
+  ['#projetos h2', '<span class="mono num">03.</span> Conquests'],
+  ['#contato h2', '<span class="mono num">04.</span> Send your plea'],
+  ['.contact .lead', 'Seeking an audience with the sovereign? Your message will be reviewed… with benevolence.'],
+  ['.footer [data-i18n="footer.made"]', 'reigning with three.js'],
+];
+const MSG = {
+  pt: {
+    title: 'Dr. Kauan · Soberano do .NET',
+    on: ['Modo Destino', 'Kauan Leardini Garcia agora reina sobre este site.'],
+    off: ['Paz restaurada', 'O soberano concedeu sua clemência.'],
+  },
+  en: {
+    title: 'Dr. Kauan · Sovereign of .NET',
+    on: ['Doom Mode', 'Kauan Leardini Garcia now rules over this site.'],
+    off: ['Peace restored', 'The sovereign has granted mercy.'],
+  },
+};
+const msg = () => MSG[lang] || MSG.pt;
 const originals = new Map();
 let originalTitle = document.title;
 
 function swapTexts(toDoom) {
-  for (const [sel, html] of DOOM_TEXT) {
+  if (toDoom) originals.clear(); // sempre guarda os textos atuais (no idioma atual)
+  for (const [sel, html] of (lang === 'en' ? DOOM_TEXT_EN : DOOM_TEXT_PT)) {
     const el = document.querySelector(sel);
     if (!el) continue;
     if (toDoom) {
@@ -44,7 +76,7 @@ function swapTexts(toDoom) {
       el.innerHTML = originals.get(sel);
     }
   }
-  if (toDoom) { originalTitle = document.title; document.title = 'Dr. Kauan · Soberano do .NET'; }
+  if (toDoom) { originalTitle = document.title; document.title = msg().title; }
   else document.title = originalTitle;
 }
 
@@ -215,7 +247,7 @@ function trigger(x, y) {
   if (reduceMotion) {
     flash(entering ? '#3ddc6b' : '#ffffff', 500);
     setDoom(entering);
-    toast(entering ? 'Modo Destino' : 'Paz restaurada', entering ? 'Kauan Leardini Garcia agora reina sobre este site.' : 'O soberano concedeu sua clemência.');
+    toast(...(entering ? msg().on : msg().off));
     busy = false;
     return;
   }
@@ -223,10 +255,7 @@ function trigger(x, y) {
   explode(x, y, () => {
     flash(entering ? '#e6fff0' : '#ffffff', 700);
     setTimeout(() => setDoom(entering), 120);
-    setTimeout(() => toast(
-      entering ? 'Modo Destino' : 'Paz restaurada',
-      entering ? 'Kauan Leardini Garcia agora reina sobre este site.' : 'O soberano concedeu sua clemência.'
-    ), 350);
+    setTimeout(() => toast(...(entering ? msg().on : msg().off)), 350);
   }, () => { busy = false; });
 }
 
@@ -260,4 +289,15 @@ window.addEventListener('doom:exit', () => {
   if (busy) return;
   flash('#3ddc6b', 500);
   setDoom(false);
+});
+
+// Trocou o idioma com o modo Destino ativo: reaplica os textos de vilão no novo idioma
+window.addEventListener('lang:change', () => {
+  if (!root.dataset.doom) return;
+  // elementos sem tradução (logo, "Stack") não foram refeitos pelo i18n: volta o original antes
+  for (const [sel, html] of originals) {
+    const el = document.querySelector(sel);
+    if (el && !el.hasAttribute('data-i18n')) el.innerHTML = html;
+  }
+  swapTexts(true);
 });

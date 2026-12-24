@@ -12,6 +12,8 @@
  *  - Para esconder um repositório do site, adicione o topic "hide-portfolio".
  */
 
+import { t, locale } from './i18n.js';
+
 const USER = 'Kauanlear12';
 const MAX_PROJECTS = 9;
 const CACHE_KEY = 'gh-repos-v1';
@@ -61,7 +63,7 @@ function card(repo, i) {
   const live = liveUrl(repo);
   const preview = `https://opengraph.githubassets.com/${new Date(repo.pushed_at).getTime()}/${USER}/${repo.name}`;
   const tags = [...(repo.topics || [])].slice(0, 4);
-  const updated = new Date(repo.pushed_at).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' });
+  const updated = new Date(repo.pushed_at).toLocaleDateString(locale(), { month: 'short', year: 'numeric' });
   const lang = repo.language
     ? `<span class="lang"><i style="background:${LANG_COLORS[repo.language] || 'var(--muted)'}"></i>${esc(repo.language)}</span>`
     : '';
@@ -77,14 +79,14 @@ function card(repo, i) {
           <span>${updated}${repo.stargazers_count ? ` · ★ ${repo.stargazers_count}` : ''}</span>
         </div>
         <h3>${esc(prettyName(repo.name))}</h3>
-        <p>${esc(repo.description || 'Projeto publicado no meu GitHub.')}</p>
+        <p>${esc(repo.description || t('proj.noDesc'))}</p>
         ${tags.length ? `<ul class="tags mono">${tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
         <div class="card-links">
           <a href="${repo.html_url}" target="_blank" rel="noopener" class="link-code">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
-            Código
+            ${t('proj.code')}
           </a>
-          ${live ? `<a href="${esc(live)}" target="_blank" rel="noopener" class="link-live">Ver online ↗</a>` : ''}
+          ${live ? `<a href="${esc(live)}" target="_blank" rel="noopener" class="link-live">${t('proj.live')}</a>` : ''}
         </div>
       </div>
     </article>`;
@@ -93,8 +95,8 @@ function card(repo, i) {
 function showError() {
   grid.innerHTML = `
     <div class="projects-error">
-      <p>Não foi possível carregar os projetos agora.</p>
-      <a class="btn ghost" href="https://github.com/${USER}?tab=repositories" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      <p>${t('proj.error')}</p>
+      <a class="btn ghost" href="https://github.com/${USER}?tab=repositories" target="_blank" rel="noopener">${t('proj.seeGithub')}</a>
     </div>`;
 }
 
@@ -108,9 +110,12 @@ function showError() {
       .slice(0, MAX_PROJECTS);
 
     if (!repos.length) return showError();
-    grid.innerHTML = repos.map(card).join('');
+    const render = () => { grid.innerHTML = repos.map(card).join(''); };
+    render();
+    window.addEventListener('lang:change', render); // refaz os cards no novo idioma
   } catch (err) {
     console.warn('[projetos]', err);
     showError();
+    window.addEventListener('lang:change', showError);
   }
 })();

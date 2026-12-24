@@ -6,6 +6,8 @@
  * O desenho é o mesmo dos sprites de referência (sprite.py / lancando.py / voando.py).
  */
 
+import { t } from './i18n.js';
+
 const W = 84, H = 76;          // tamanho lógico (em "pixels de pixel art")
 const CX = 42, TOP = 15;       // centro e topo do corpo
 
@@ -332,15 +334,18 @@ const wrap = document.createElement('div');
 wrap.className = 'buddy';
 wrap.innerHTML = `
   <canvas class="buddy-canvas" width="${W}" height="${H}"></canvas>
-  <div class="buddy-hit" role="button" tabindex="0"
-       aria-label="Mini Kauan: clique para soltar magia ou arraste para voar"></div>
-  <div class="buddy-hint mono" aria-hidden="true">clica ou arrasta! ✦</div>`;
+  <div class="buddy-hit" role="button" tabindex="0" aria-label="${t('buddy.label')}"></div>
+  <div class="buddy-hint mono" aria-hidden="true">${t('buddy.hint')}</div>`;
 document.body.appendChild(wrap);
 
 const canvas = wrap.querySelector('canvas');
 const ctx = canvas.getContext('2d');
 const hit = wrap.querySelector('.buddy-hit');
 const hint = wrap.querySelector('.buddy-hint');
+window.addEventListener('lang:change', () => {
+  hit.setAttribute('aria-label', t('buddy.label'));
+  hint.textContent = t('buddy.hint');
+});
 
 const pos = { x: 0, y: 0 };
 const BODY_BOX = { x: CX - 17, y: TOP - 1, w: 34, h: BODY_H + 2 };
