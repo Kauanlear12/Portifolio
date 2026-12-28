@@ -62,7 +62,7 @@ const EN = {
   'projects.sub': 'Loaded straight from my <a href="https://github.com/Kauanlear12" target="_blank" rel="noopener">GitHub</a>: every new public project shows up here automatically.',
   'projects.all': 'See all on GitHub ↗',
   'contact.title': '<span class="mono num">04.</span> Contact',
-  'contact.lead': 'Have a project, a job opening or just want to chat? My inbox is open.',
+  'contact.lead': 'Got an interesting project or just want to chat? My inbox is open.',
   'footer.made': 'built with three.js',
 
   // usados pelos scripts
@@ -71,6 +71,13 @@ const EN = {
   'proj.noDesc': 'Project published on my GitHub.',
   'proj.error': "Couldn't load the projects right now.",
   'proj.seeGithub': 'See on GitHub ↗',
+  'proj.open': 'Open project',
+  'proj.github': 'View code on GitHub',
+  'proj.newTab': 'Open in new tab ↗',
+  'proj.close': 'Close',
+  'proj.loading': 'Loading…',
+  'proj.notLive': "This project doesn't have an online version yet — here's its README.",
+  'proj.readmeErr': "No README for this project yet — check the code on GitHub.",
   'buddy.hint': 'click or drag me! ✦',
   'buddy.label': 'Mini Kauan: click to cast magic or drag to fly',
 };
@@ -84,6 +91,13 @@ const PT = {
   'proj.noDesc': 'Projeto publicado no meu GitHub.',
   'proj.error': 'Não foi possível carregar os projetos agora.',
   'proj.seeGithub': 'Ver no GitHub ↗',
+  'proj.open': 'Abrir projeto',
+  'proj.github': 'Ver código no GitHub',
+  'proj.newTab': 'Abrir em nova aba ↗',
+  'proj.close': 'Fechar',
+  'proj.loading': 'Carregando…',
+  'proj.notLive': 'Este projeto ainda não tem versão online — aqui está o README dele.',
+  'proj.readmeErr': 'Este projeto ainda não tem README — veja o código no GitHub.',
   'buddy.hint': 'clica ou arrasta! ✦',
   'buddy.label': 'Mini Kauan: clique para soltar magia ou arraste para voar',
 };
